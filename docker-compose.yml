@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: comp3123-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: comp3123-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.docker
+    depends_on:
+      - mongo
+    ports:
+      - "3000:3000"
+    volumes:
+      # keep uploaded images on your machine too
+      - ./backend/uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./101515077_comp3123_assignment2_reactjs
+      args:
+        # This becomes process.env.REACT_APP_API_BASE_URL at build time
+        - REACT_APP_API_BASE_URL=http://localhost:3000/api/v1
+    container_name: comp3123-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3001:3000"
+
+volumes:
+  mongo-data:

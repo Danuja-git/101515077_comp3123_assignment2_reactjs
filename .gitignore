@@ -1,0 +1,16 @@
+# root
+node_modules
+.env
+
+# frontend
+101515077_comp3123_assignment2_reactjs/node_modules
+101515077_comp3123_assignment2_reactjs/.env
+
+# backend
+backend/node_modules
+backend/.env
+backend/.env.docker
+backend/uploads
+
+# docker volume (if any folder got created)
+mongo-data
