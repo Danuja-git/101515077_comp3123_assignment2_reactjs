@@ -19,14 +19,12 @@ const Signup = () => {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();          // 👈 STOP normal form navigation
+    e.preventDefault();          
     setError('');
 
     try {
-      // Call backend API
       await signup(form);
 
-      // On success, go to login page
       navigate('/login');
     } catch (err) {
       console.error('Signup error:', err.response?.data || err.message);

@@ -1,7 +1,6 @@
 const path = require('path');
 const multer = require('multer');
 
-// store uploads in /uploads folder in backend root
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, path.join(__dirname, '../../uploads'));
@@ -14,7 +13,6 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-  // allow only images
   if (file.mimetype.startsWith('image/')) {
     cb(null, true);
   } else {

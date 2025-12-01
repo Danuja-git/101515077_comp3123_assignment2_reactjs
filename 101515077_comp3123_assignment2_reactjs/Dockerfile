@@ -1,4 +1,4 @@
-# ----- Build stage -----
+
 FROM node:20-alpine AS build
 
 WORKDIR /app
@@ -8,13 +8,11 @@ RUN npm install
 
 COPY . .
 
-# This ARG comes from docker-compose
 ARG REACT_APP_API_BASE_URL
 ENV REACT_APP_API_BASE_URL=$REACT_APP_API_BASE_URL
 
 RUN npm run build
 
-# ----- Run stage -----
 FROM node:20-alpine
 
 WORKDIR /app
